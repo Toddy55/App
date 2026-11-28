@@ -77,6 +77,8 @@ function toTees(c: ApiCourse, holesWanted: number | undefined): ClubTee[] {
   const out: ClubTee[] = [];
   for (const [g, list] of [['m', c.tees?.male ?? []], ['f', c.tees?.female ?? []]] as const) {
     for (const t of list) {
+      // A par-3 course set up as a "tee" isn't a tee off the main course
+      if (/par\s*3/i.test(t.tee_name)) continue;
       const holes = t.holes ?? [];
       if (!holes.length) continue;
       if (holesWanted && holes.length !== holesWanted) continue;
